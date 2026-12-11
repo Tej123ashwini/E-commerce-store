@@ -1,0 +1,18 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <h2>Your Cart</h2>
+  {% if items %}
+    <ul>
+      {% for it in items %}
+        <li>
+          {{ it.product.title }} — {{ it.quantity }} × ${{ it.product.price }} = ${{ it.subtotal }}
+          <a href="{% url 'cart_remove' it.product.pk %}">Remove</a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p>Total: ${{ total }}</p>
+    <a href="{% url 'checkout' %}">Proceed to checkout</a>
+  {% else %}
+    <p>Cart is empty.</p>
+  {% endif %}
+{% endblock %}

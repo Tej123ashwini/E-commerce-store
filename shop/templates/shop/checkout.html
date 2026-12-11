@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  {% if order %}
+    <h2>Thank you — order placed</h2>
+    <p>Your order #{{ order.id }} was created.</p>
+  {% else %}
+    <h2>Checkout</h2>
+    <ul>
+      {% for product, qty, subtotal in items %}
+        <li>{{ product.title }} — {{ qty }} × ${{ product.price }} = ${{ subtotal }}</li>
+      {% endfor %}
+    </ul>
+    <p>Total: ${{ total }}</p>
+    <form method="post">{% csrf_token %}<button type="submit">Place order</button></form>
+  {% endif %}
+{% endblock %}
